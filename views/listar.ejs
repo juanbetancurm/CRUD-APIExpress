@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listado de Aprendices</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 20px; 
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+        }
+        th, td { 
+            padding: 12px; 
+            text-align: left; 
+            border-bottom: 1px solid #ddd; 
+        }
+        th { 
+            background-color: #f2f2f2; 
+        }
+        .btn { 
+            padding: 8px 16px; 
+            margin-right: 8px; 
+            text-decoration: none; 
+            border-radius: 4px; 
+            display: inline-block;
+        }
+        .btn-edit { 
+            background: #28a745; 
+            color: white; 
+        }
+        .btn-delete { 
+            background: #dc3545; 
+            color: white; 
+        }
+        .btn:hover { 
+            opacity: 0.8; 
+        }
+    </style>
+</head>
+<body>
+    <h1>Listado de Aprendices</h1>
+    
+    <a href="/" class="btn btn-edit">Nuevo Aprendiz</a>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Género</th>
+                <th>Link Foto</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% aprendices.forEach(function(aprendiz) { %>
+                <tr>
+                    <td><%= aprendiz.nombre %></td>
+                    <td><%= aprendiz.genero %></td>
+                    <td><%= aprendiz.foto %></td>
+                    <td>
+                        <a href="/aprendiz/editar/<%= aprendiz.id %>" class="btn btn-edit">Editar</a>
+                        <a href="/aprendiz/borrar/<%= aprendiz.id %>" class="btn btn-delete" 
+                           onclick="return confirm('¿Está seguro de eliminar este registro?')">Borrar</a>
+                    </td>
+                </tr>
+            <% }); %>
+        </tbody>
+    </table>
+</body>
+</html>
